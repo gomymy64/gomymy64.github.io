@@ -708,7 +708,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <a href="https://www.youtube.com/@aiBoomb" target="_blank" class="nav-link">YouTube</a>
     <a href="https://t.me/mastodont_aibot" target="_blank" class="nav-tg">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-      TG Kanal
+      Бот с материалами
     </a>
   </div>
 </nav>
@@ -734,11 +734,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <strong>Промпты</strong>, гайды и инструкции к каждому видео.<br>
     Выбери видео → <span class="bl">забери материалы</span> → внедряй.
   </p>
-  <a href="#intensiv" class="hero-btn hero-btn-intensiv">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-    Пройти бесплатный видео-гайд
-  </a>
-  <a href="https://t.me/mastodont_aibot?start=gift" target="_blank" class="hero-btn hero-btn-gift">🎁 Подарок за почту: карта заработка на ИИ</a>
+  <a href="https://t.me/mastodont_aibot" target="_blank" class="hero-btn hero-btn-gift" id="hero-materials-btn">Материалы к новому ролику</a>
+  <script>
+  (function(){
+    var b=document.getElementById('hero-materials-btn');
+    if(!b||!window.fetch)return;
+    fetch('/materials.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      var k=d&&typeof d==='object'?Object.keys(d)[0]:'';
+      if(k&&/^[A-Za-z0-9_-]{1,64}$/.test(k))b.href='https://t.me/mastodont_aibot?start='+k;
+    }).catch(function(){});
+  })();
+  </script>
 </section>
 
 <!-- ══════ ABOUT ══════ -->
@@ -757,16 +763,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       </p>
       <div class="about-stats">
         <div class="about-stat">
-          <div class="about-stat-value">44</div>
-          <div class="about-stat-label">Гайдов</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-value">1.4 МЛН+</div>
+          <div class="about-stat-value">1.7+ МЛН</div>
           <div class="about-stat-label">Просмотров</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-value">2026</div>
-          <div class="about-stat-label">Актуально</div>
         </div>
       </div>
     </div>
@@ -778,18 +776,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
   <!-- Featured -->
   <div class="feat-label reveal"><span class="dot"></span> Новое видео</div>
-  <a href="/charakuru-cheatsheet/" target="_blank" class="featured reveal">
+  <a href="/lokalnyy-ii/" target="_blank" class="featured reveal">
     <div class="feat-thumb">
-      <img alt="ИИ Добавил Меня в Игру (Claude Fable 5.2 + Tripo)" src="img/charakuru.jpg" class="feat-thumb-img">
+      <div class="feat-thumb-placeholder"></div>
       <div class="feat-play"><svg viewBox="0 0 24 24" fill="currentColor" width="56" height="56"><path d="M8 5v14l11-7z"/></svg></div>
-      <span class="feat-tag">Claude Fable 5.2 · Tripo</span>
+      <span class="feat-tag">Локальный ИИ</span>
       <span class="feat-new">New</span>
-      <span class="feat-dur">23:06</span>
     </div>
     <div class="feat-body">
       <div class="feat-body-tag">Последний выпуск</div>
-      <h2 class="feat-title">ИИ Добавил Меня в Игру (Claude Fable 5.2 + Tripo)</h2>
-      <p class="feat-desc">3D-персонаж из одной картинки: скелет, живые волосы и пальто. И игра, где он бегает и рубит монстров. Все промпты внутри.</p>
+      <h2 class="feat-title">Прежде Чем Тратить Тысячи на Локальный ИИ, Посмотри Это</h2>
+      <p class="feat-desc">Инструкция для ChatGPT или Claude: нейронка по шагам поможет поставить бесплатную нейронку на твой компьютер с Windows.</p>
       <div class="feat-cta">Забрать материалы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
     </div>
   </a>
@@ -807,207 +804,211 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
   <!-- Grid -->
   <div class="video-grid">
+    <a href="/charakuru-cheatsheet/" target="_blank" class="video-card" data-tags="media">
+      <div class="card-top"><img alt="ИИ Добавил Меня в Игру (Claude Fable 5.2 + Tripo)" src="img/charakuru.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Fable 5.2 · Tripo</span><span class="card-dur">23:06</span></div>
+      <div class="card-body"><h3 class="card-title">ИИ Добавил Меня в Игру (Claude Fable 5.2 + Tripo)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+    </a>
     <a href="/kimi-os-cheatsheet/" target="_blank" class="video-card" data-tags="agents sites">
       <div class="card-top"><img alt="ИИ Сделал Операционную Систему. Поэтому Я Удалил Windows." src="img/kimi-os.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Kimi K3.1 · Kimi Code</span><span class="card-dur">15:06</span></div>
-      <div class="card-body"><h3 class="card-title">ИИ Сделал Операционную Систему. Поэтому Я Удалил Windows.</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">ИИ Сделал Операционную Систему. Поэтому Я Удалил Windows.</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/minimax-free-programs/" target="_blank" class="video-card" data-tags="cheap media">
       <div class="card-top"><img alt="ТОП 5 Бесплатных Программ Вместо Платных Подписок" src="img/minimax-free-programs.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">MiniMax Code · GitHub</span><span class="card-dur">18:53</span></div>
-      <div class="card-body"><h3 class="card-title">ТОП 5 Бесплатных Программ Вместо Платных Подписок</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">ТОП 5 Бесплатных Программ Вместо Платных Подписок</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/rea-clone-cheatsheet/" target="_blank" class="video-card" data-tags="agents sites">
       <div class="card-top"><img alt="Я Протестировал Вирусный Репозиторий с GitHub, Который Разбирает Что Угодно" src="img/rea-dontframe.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">REA · Claude Code</span><span class="card-dur">19:49</span></div>
-      <div class="card-body"><h3 class="card-title">Я Протестировал Вирусный Репозиторий с GitHub, Который Разбирает Что Угодно</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Я Протестировал Вирусный Репозиторий с GitHub, Который Разбирает Что Угодно</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/tripo-3d-marketplace-cheatsheet/" target="_blank" class="video-card" data-tags="media sites money">
       <div class="card-top"><img alt="Новый Абсолютный Король 3D - Tripo H3.1 Меняет Всё (Smart Mesh 2.0)" src="img/tripo-h31.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Tripo H3.1 · Sonnet 5.5</span><span class="card-dur">22:57</span></div>
-      <div class="card-body"><h3 class="card-title">Новый Абсолютный Король 3D - Tripo H3.1 Меняет Всё (Smart Mesh 2.0)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Новый Абсолютный Король 3D - Tripo H3.1 Меняет Всё (Smart Mesh 2.0)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/minimax-m31-cheatsheet/" target="_blank" class="video-card" data-tags="agents media">
       <div class="card-top"><img alt="MiniMax M3.1 Вышел = Агенты, Видео, 3D и Игры в Одном Окне" src="img/minimax-m31.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">MiniMax M3.1</span><span class="card-dur">12:27</span></div>
-      <div class="card-body"><h3 class="card-title">MiniMax M3.1 Вышел = Агенты, Видео, 3D и Игры в Одном Окне</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">MiniMax M3.1 Вышел = Агенты, Видео, 3D и Игры в Одном Окне</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/claude-code-mods-cheatsheet/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="5 НОВЫХ модов Claude, которые РЕАЛЬНО изменят то, как ты работаешь" src="img/claude-code-mods.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Code · Моды</span><span class="card-dur">12:14</span></div>
-      <div class="card-body"><h3 class="card-title">5 НОВЫХ модов Claude, которые РЕАЛЬНО изменят то, как ты работаешь</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">5 НОВЫХ модов Claude, которые РЕАЛЬНО изменят то, как ты работаешь</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/kimi-k3-cheatsheet/" target="_blank" class="video-card" data-tags="money sites">
       <div class="card-top"><img alt="Собери Это Один Раз, Продай Каждому Местному Бизнесу (Клиенты по 30 000 ₽)" src="img/kimi-k3-30-biznesov.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Kimi K3</span><span class="card-dur">16:22</span></div>
-      <div class="card-body"><h3 class="card-title">Собери Это Один Раз, Продай Каждому Местному Бизнесу (Клиенты по 30 000 ₽)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Собери Это Один Раз, Продай Каждому Местному Бизнесу (Клиенты по 30 000 ₽)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/haiku55-cheatsheet/" target="_blank" class="video-card" data-tags="cheap agents">
       <div class="card-top"><img alt="Haiku 5.5 Вышел... Проверил Против GPT-6 Luna" src="img/haiku55-vs-luna.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Haiku 5.5 · GPT-6 Luna</span><span class="card-dur">9:00</span></div>
-      <div class="card-body"><h3 class="card-title">Haiku 5.5 Вышел... Проверил Против GPT-6 Luna</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Haiku 5.5 Вышел... Проверил Против GPT-6 Luna</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/sonnet55-cheatsheet/" target="_blank" class="video-card" data-tags="media">
       <div class="card-top"><img alt="Я Скрестил Sonnet 5.5 и HyperFrames (Это Меняет Всё)" src="img/sonnet55-hyperframes.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Sonnet 5.5 · HyperFrames</span><span class="card-dur">15:22</span></div>
-      <div class="card-body"><h3 class="card-title">Я Скрестил Sonnet 5.5 и HyperFrames (Это Меняет Всё)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Я Скрестил Sonnet 5.5 и HyperFrames (Это Меняет Всё)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/sol61-vs-sonnet55/" target="_blank" class="video-card" data-tags="agents sites">
       <div class="card-top"><img alt="GPT-6.1 Sol Вышел... Проверил Против Sonnet 5.5" src="img/sol61-vs-sonnet55.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">GPT-6.1 Sol · Sonnet 5.5</span><span class="card-dur">15:19</span></div>
-      <div class="card-body"><h3 class="card-title">GPT-6.1 Sol Вышел... Проверил Против Sonnet 5.5</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">GPT-6.1 Sol Вышел... Проверил Против Sonnet 5.5</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/abacus-agent-cheatsheet/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="ChatGPT-6 Astra - Абсолютный КОРОЛЬ Дизайна Сайтов" src="img/astra-korol-stilya.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">GPT-6 Astra</span><span class="card-dur">22:13</span></div>
-      <div class="card-body"><h3 class="card-title">ChatGPT-6 Astra - Абсолютный КОРОЛЬ Дизайна Сайтов</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">ChatGPT-6 Astra - Абсолютный КОРОЛЬ Дизайна Сайтов</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/grokbot-cheatsheet/" target="_blank" class="video-card" data-tags="agents cheap">
       <div class="card-top"><img alt="Grok Bot Теперь Всего $20 - 9 Е*АНУТЫХ методов применения" src="img/grokbot-9.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Grok Bot</span><span class="card-dur">28:03</span></div>
-      <div class="card-body"><h3 class="card-title">Grok Bot Теперь Всего $20 - 9 Е*АНУТЫХ методов применения</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Grok Bot Теперь Всего $20 - 9 Е*АНУТЫХ методов применения</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/youmind-cheatsheet/" target="_blank" class="video-card" data-tags="agents cheap sites">
       <div class="card-top"><img alt="Забудь про 5 Подписок... Эта Нейросеть Собрала Мне Корпорацию За Вечер (YouMind)" src="img/youmind-5v1.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">YouMind</span><span class="card-dur">34:44</span></div>
-      <div class="card-body"><h3 class="card-title">Забудь про 5 Подписок... Эта Нейросеть Собрала Мне Корпорацию За Вечер (YouMind)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Забудь про 5 Подписок... Эта Нейросеть Собрала Мне Корпорацию За Вечер (YouMind)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/astra-vs-fable-cheatsheet/" target="_blank" class="video-card" data-tags="sites agents">
       <div class="card-top"><img alt="Самый Неподкупный обзор GPT-6 Astra против Fable 5.1 (Из-за чего хайп то?)" src="img/astra-vs-fable-v2.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">GPT-6 · Fable 5.1</span><span class="card-dur">24:53</span></div>
-      <div class="card-body"><h3 class="card-title">Самый Неподкупный обзор GPT-6 Astra против Fable 5.1 (Из-за чего хайп то?)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Самый Неподкупный обзор GPT-6 Astra против Fable 5.1 (Из-за чего хайп то?)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/aisa-claude-superman-cheatsheet/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Как Я Превратил Claude в Супермена Поиска (AIsa)" src="img/aisa-superman.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · AIsa</span><span class="card-dur">25:54</span></div>
-      <div class="card-body"><h3 class="card-title">Как Я Превратил Claude в Супермена Поиска (AIsa)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Как Я Превратил Claude в Супермена Поиска (AIsa)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/chatllm-abacus-cheatsheet/" target="_blank" class="video-card" data-tags="cheap agents">
       <div class="card-top"><img alt="Все Топовые Нейросети за $10 в Месяц (ChatLLM)" src="img/chatllm-abacus.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">ChatLLM</span><span class="card-dur">18:01</span></div>
-      <div class="card-body"><h3 class="card-title">Все Топовые Нейросети за $10 в Месяц (ChatLLM)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Все Топовые Нейросети за $10 в Месяц (ChatLLM)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/minimax-code-cheatsheet/" target="_blank" class="video-card" data-tags="media sites cheap">
       <div class="card-top"><img alt="MiniMax Code - Как Я Заменил 5 Нейросетей Одной (Сайты, Видео, Озвучка)" src="img/minimax-code.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">MiniMax Code</span><span class="card-dur">31:45</span></div>
-      <div class="card-body"><h3 class="card-title">MiniMax Code - Как Я Заменил 5 Нейросетей Одной (Сайты, Видео, Озвучка)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">MiniMax Code - Как Я Заменил 5 Нейросетей Одной (Сайты, Видео, Озвучка)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/design-loop-cheatsheet/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Преврати Claude в Дизайн-Гения за 3 Шага... Просто Смотри" src="img/design-loop.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Дизайн</span><span class="card-dur">18:20</span></div>
-      <div class="card-body"><h3 class="card-title">Преврати Claude в Дизайн-Гения за 3 Шага... Просто Смотри</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Преврати Claude в Дизайн-Гения за 3 Шага... Просто Смотри</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/claude-design-cheatsheet/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Claude Design 3.0 Только Что Убил ИИ-Слоп Навсегда" src="img/claude-design-3.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Design 3.0</span><span class="card-dur">23:35</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Design 3.0 Только Что Убил ИИ-Слоп Навсегда</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Design 3.0 Только Что Убил ИИ-Слоп Навсегда</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/claude-generate-cheatsheet/" target="_blank" class="video-card" data-tags="media cheap">
       <div class="card-top"><img alt="Этот Скилл Claude Заменил Мне Платную Подписку (Higgsfield)" src="img/claude-generate.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Генерация</span><span class="card-dur">18:18</span></div>
-      <div class="card-body"><h3 class="card-title">Этот Скилл Claude Заменил Мне Платную Подписку (Higgsfield)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Этот Скилл Claude Заменил Мне Платную Подписку (Higgsfield)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/antislop-design-cheatsheet/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Преврати Claude в ГЕНИЯ Дизайна за 3 Простых Шага (Claude Code)" src="img/antislop-design-v2.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Code · Дизайн</span><span class="card-dur">30:31</span></div>
-      <div class="card-body"><h3 class="card-title">Преврати Claude в ГЕНИЯ Дизайна за 3 Простых Шага (Claude Code)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Преврати Claude в ГЕНИЯ Дизайна за 3 Простых Шага (Claude Code)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/fable5-website-cheatsheet/" target="_blank" class="video-card" data-tags="sites money">
       <div class="card-top"><img alt="Claude Fable 5 Собрал Сайт за $10.000 за Минуты" src="img/fable5-website.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Fable 5</span><span class="card-dur">14:43</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Fable 5 Собрал Сайт за $10.000 за Минуты</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Fable 5 Собрал Сайт за $10.000 за Минуты</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/launch-your-agent-cheatsheet/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="НОВЫЙ Скилл Claude Code Собирает ИИ-Агентов за МИНУТЫ" src="img/launch-your-agent.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Code · Агенты</span><span class="card-dur">19:50</span></div>
-      <div class="card-body"><h3 class="card-title">НОВЫЙ Скилл Claude Code Собирает ИИ-Агентов за МИНУТЫ</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">НОВЫЙ Скилл Claude Code Собирает ИИ-Агентов за МИНУТЫ</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/ollama-local-ai-cheatsheet/" target="_blank" class="video-card" data-tags="cheap local">
       <div class="card-top"><img alt="Запусти Самый Мощный ИИ Локально — БЕСПЛАТНО и Без Лимитов (Ollama)" src="img/ollama.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Ollama · Локальный AI</span><span class="card-dur">24:18</span></div>
-      <div class="card-body"><h3 class="card-title">Запусти Самый Мощный ИИ Локально — БЕСПЛАТНО и Без Лимитов (Ollama)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Запусти Самый Мощный ИИ Локально — БЕСПЛАТНО и Без Лимитов (Ollama)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/opus48-dynamic-workflows/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Claude Code + Армия Агентов = Это БЕЗУМИЕ (Opus 4.8)" src="img/opus48.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Opus 4.8</span><span class="card-dur">28:09</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code + Армия Агентов = Это БЕЗУМИЕ (Opus 4.8)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code + Армия Агентов = Это БЕЗУМИЕ (Opus 4.8)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/Stitch-Claude-Code/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Claude Code + Stitch 2.0 УНИЧТОЖАЮТ Веб-дизайн (Убийца Figma)" src="img/stitch-claude-code.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Stitch</span><span class="card-dur">26:38</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code + Stitch 2.0 УНИЧТОЖАЮТ Веб-дизайн (Убийца Figma)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code + Stitch 2.0 УНИЧТОЖАЮТ Веб-дизайн (Убийца Figma)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/three-brain-cheatsheet/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Claude Code Стал в 10 РАЗ БЕЗУМНЕЕ (Codex + Gemini)" src="img/25a21722b895.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Codex · Gemini</span><span class="card-dur">14:53</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code Стал в 10 РАЗ БЕЗУМНЕЕ (Codex + Gemini)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code Стал в 10 РАЗ БЕЗУМНЕЕ (Codex + Gemini)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <a href="/deepseek-claude-cheatsheet/" target="_blank" class="video-card" data-tags="cheap">
       <div class="card-top"><img alt="DeepSeek V4 + Claude Code = 100X ДЕШЕВЛЕ" src="img/fff4f2495fd6.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">DeepSeek · Claude</span><span class="card-dur">22:02</span></div>
-      <div class="card-body"><h3 class="card-title">DeepSeek V4 + Claude Code = 100X ДЕШЕВЛЕ</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">DeepSeek V4 + Claude Code = 100X ДЕШЕВЛЕ</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/claude-money-prompts/" target="_blank" class="video-card" data-tags="money agents">
       <div class="card-top"><img alt="Я попросил Claude заработать мне как можно БОЛЬШЕ денег" src="img/f06ab689ce84.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude</span><span class="card-dur">13:12</span></div>
-      <div class="card-body"><h3 class="card-title">Я попросил Claude заработать мне как можно БОЛЬШЕ денег</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Я попросил Claude заработать мне как можно БОЛЬШЕ денег</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/claude-design-guide/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Claude Design только что вышел... Разблокируй Суперспособности" src="img/6f29c7a0412c.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Design</span><span class="card-dur">27:12</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Design только что вышел... Разблокируй Суперспособности</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Design только что вышел... Разблокируй Суперспособности</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/claude-code-2-cheatsheet/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Claude Code 2.0 Уже Здесь... Автоматизируй Что Угодно" src="img/3c00e533d46c.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude Code</span><span class="card-dur">17:10</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code 2.0 Уже Здесь... Автоматизируй Что Угодно</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code 2.0 Уже Здесь... Автоматизируй Что Угодно</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/jarvis-memory/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Claude Code + Obsidian ВЗОРВАЛИ Интернет (Метод Андрея Карпати)" src="img/370f6189f4ea.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Obsidian</span><span class="card-dur">23:49</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code + Obsidian ВЗОРВАЛИ Интернет (Метод Андрея Карпати)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code + Obsidian ВЗОРВАЛИ Интернет (Метод Андрея Карпати)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/gemma4-cheatsheet/" target="_blank" class="video-card" data-tags="cheap local">
       <div class="card-top"><img alt="Как Я Использую Claude Code БЕСПЛАТНО (Gemma 4 + Ollama)" src="img/cc76fb608e05.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Gemma · Ollama</span><span class="card-dur">13:14</span></div>
-      <div class="card-body"><h3 class="card-title">Как Я Использую Claude Code БЕСПЛАТНО (Gemma 4 + Ollama)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Как Я Использую Claude Code БЕСПЛАТНО (Gemma 4 + Ollama)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/cheatsheet-notebooklm/" target="_blank" class="video-card" data-tags="agents cheap">
       <div class="card-top"><img alt="Claude Code + NotebookLM = БЕСКОНЕЧНАЯ Память (Бесплатно)" src="img/bb26e83a1215.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · NotebookLM</span><span class="card-dur">18:13</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code + NotebookLM = БЕСКОНЕЧНАЯ Память (Бесплатно)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code + NotebookLM = БЕСКОНЕЧНАЯ Память (Бесплатно)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/crazy-websites/" target="_blank" class="video-card" data-tags="sites money">
       <div class="card-top"><img alt="Claude Code + Nano Banana 2 + FireCrawl = БЕЗУМНЫЕ Сайты за $12К" src="img/caaf5d80b776.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Nano Banana · FireCrawl</span><span class="card-dur">17:06</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code + Nano Banana 2 + FireCrawl = БЕЗУМНЫЕ Сайты за $12К</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code + Nano Banana 2 + FireCrawl = БЕЗУМНЫЕ Сайты за $12К</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/cheatsheet-claude-code-free/" target="_blank" class="video-card" data-tags="cheap">
       <div class="card-top"><img alt="Claude Code — Как Я Использую БЕСПЛАТНО Навсегда (OpenRouter)" src="img/2543906bc212.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude</span><span class="card-dur">13:15</span></div>
-      <div class="card-body"><h3 class="card-title">Claude Code — Как Я Использую БЕСПЛАТНО Навсегда (OpenRouter)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code — Как Я Использую БЕСПЛАТНО Навсегда (OpenRouter)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/stitch-claude-cheatsheet/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Stitch — Как Я Делаю Сайты за 10 Минут (Claude Code)" src="img/a651d90f25df.jpg" class="card-thumb-img" loading="lazy"><span class="card-tag">Claude · Stitch</span><span class="card-dur">17:50</span></div>
-      <div class="card-body"><h3 class="card-title">Stitch — Как Я Делаю Сайты за 10 Минут (Claude Code)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Stitch — Как Я Делаю Сайты за 10 Минут (Claude Code)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     
     <a href="/cheatsheet-nano-banana/" target="_blank" class="video-card" data-tags="media sites">
       <div class="card-top"><img alt="Безумный Конструктор Сайтов (Claude + AntiGravity)" src="img/9b723aa8ba21.jpg" class="card-thumb-img"><span class="card-tag">AntiGravity · Claude</span><span class="card-dur">17:50</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">Безумный Конструктор Сайтов (Claude + AntiGravity)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Безумный Конструктор Сайтов (Claude + AntiGravity)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/NotebookLM-Antigravity/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="NotebookLM Получил НОВУЮ Суперсилу (AntiGravity)" src="img/f555b3b8c806.jpg" class="card-thumb-img"><span class="card-tag">NotebookLM + AntiGravity</span><span class="card-dur">36:56</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">NotebookLM Получил НОВУЮ Суперсилу (AntiGravity)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">NotebookLM Получил НОВУЮ Суперсилу (AntiGravity)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/Skills-2.0-Claude-Guide/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Claude Code СТАЛ НЕУДЕРЖИМ (Skills 2.0)" src="img/965675af885f.jpg" class="card-thumb-img"><span class="card-tag">Claude Code</span><span class="card-dur">31:37</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">Claude Code СТАЛ НЕУДЕРЖИМ (Skills 2.0)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Claude Code СТАЛ НЕУДЕРЖИМ (Skills 2.0)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/cheatsheets/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="5 БЕЗУМНЫХ способов использовать Claude Cowork" src="img/c4d41b61f98d.jpg" class="card-thumb-img"><span class="card-tag">Claude Cowork</span><span class="card-dur">19:05</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">5 БЕЗУМНЫХ способов использовать Claude Cowork</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">5 БЕЗУМНЫХ способов использовать Claude Cowork</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/Gemini-3.1-Pro-AntiGravity-Crazy-Web-Sites/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="Gemini 3.1 Pro + AntiGravity УНИЧТОЖАЮТ веб-дизайнеров" src="img/e148c421fc46.jpg" class="card-thumb-img"><span class="card-tag">Gemini + AntiGravity</span><span class="card-dur">18:26</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">Gemini 3.1 Pro + AntiGravity УНИЧТОЖАЮТ веб-дизайнеров</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Gemini 3.1 Pro + AntiGravity УНИЧТОЖАЮТ веб-дизайнеров</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/stitch-antigravity/" target="_blank" class="video-card" data-tags="sites">
       <div class="card-top"><img alt="AntiGravity + Stitch создают БЕЗУМНЫЕ сайты" src="img/8ceba8dda2aa.jpg" class="card-thumb-img"><span class="card-tag">AntiGravity + Stitch</span><span class="card-dur">23:19</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">AntiGravity + Stitch создают БЕЗУМНЫЕ сайты</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">AntiGravity + Stitch создают БЕЗУМНЫЕ сайты</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/notebooklm-x10-Antigravity/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="NotebookLM стал в 10 раз лучше (AntiGravity)" src="img/27badf4b2069.jpg" class="card-thumb-img"><span class="card-tag">NotebookLM</span><span class="card-dur">29:16</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">NotebookLM стал в 10 раз лучше (AntiGravity)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">NotebookLM стал в 10 раз лучше (AntiGravity)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/Creatr-Startup-50k/" target="_blank" class="video-card" data-tags="money sites">
       <div class="card-top"><img alt="IT-Стартап за $50,000 БЕЗ КОДА (Google AntiGravity)" src="img/8bb2fa39f9a1.jpg" class="card-thumb-img"><span class="card-tag">Google AntiGravity</span><span class="card-dur">22:29</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">IT-Стартап за $50,000 БЕЗ КОДА (Google AntiGravity)</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">IT-Стартап за $50,000 БЕЗ КОДА (Google AntiGravity)</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
 
     <a href="/Antigravity-Full-Guide/" target="_blank" class="video-card" data-tags="agents">
       <div class="card-top"><img alt="Google AntiGravity: Как использовать ИИ лучше 99% людей" src="img/9bb7260165c5.jpg" class="card-thumb-img"><span class="card-tag">Google AntiGravity</span><span class="card-dur">17:56</span><div class="card-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="38" height="38"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg></div></div>
-      <div class="card-body"><h3 class="card-title">Google AntiGravity: Как использовать ИИ лучше 99% людей</h3><div class="card-footer"><span class="card-views">Смотреть гайд</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
+      <div class="card-body"><h3 class="card-title">Google AntiGravity: Как использовать ИИ лучше 99% людей</h3><div class="card-footer"><span class="card-views">Материалы к ролику</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div></div>
     </a>
     <div class="hub-empty" id="hub-empty">Ничего не нашлось. Попробуй другое слово или нажми «Все».</div>
   </div>
@@ -1015,41 +1016,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
 
 
-<!-- INTENSIV CTA -->
-<section class="intensiv-section" id="intensiv">
-  <a href="https://t.me/mastodont_aibot?start=mini_kurs" target="_blank" class="intensiv-card reveal">
-    <div class="intensiv-glow-1"></div>
-    <div class="intensiv-glow-2"></div>
-    <div class="intensiv-grid-bg"></div>
-    <div class="intensiv-content">
-      <div class="intensiv-header">
-        <div class="intensiv-tag"><span class="intensiv-dot"></span> Бесплатно · Навсегда</div>
-        <h2 class="intensiv-title">Первые <span class="intensiv-money">$2000</span> на ИИ —<br>бесплатный видео-гайд</h2>
-      </div>
-      <div class="intensiv-cols">
-        <div class="intensiv-col">
-          <div class="intensiv-col-title">Внутри</div>
-          <ul class="intensiv-list">
-            <li><span class="intensiv-check">✓</span> Реальное демо на Claude вживую</li>
-            <li><span class="intensiv-check">✓</span> Софт, который за 5 минут находит компании без сайтов с готовыми контактами</li>
-            <li><span class="intensiv-check">✓</span> Кейсы учеников: $1650 за 3 проекта без команды</li>
-          </ul>
-        </div>
-        <div class="intensiv-col">
-          <div class="intensiv-col-title">Два бонуса в конце</div>
-          <ul class="intensiv-list">
-            <li><span class="intensiv-bonus-icon">💰</span> 50 скучных и самых прибыльных ниш без конкуренции</li>
-            <li><span class="intensiv-bonus-icon">🚀</span> Чек-лист: первые $500 за 7 дней</li>
-          </ul>
-        </div>
-      </div>
-      <div class="intensiv-footer">
-        <div class="intensiv-price"><strong>Бесплатно.</strong> <span>Навсегда.</span></div>
-        <div class="intensiv-btn">Забрать видео-гайд <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
-      </div>
-    </div>
-  </a>
-</section>
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -1068,13 +1034,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       <div>
         <div class="footer-col-title">Telegram</div>
         <div class="footer-col">
-          <a href="https://t.me/mastodont_aibot?start=agency" target="_blank">Вступить → забрать план</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Подарок</div>
-        <div class="footer-col">
-          <a href="https://t.me/mastodont_aibot?start=gift" target="_blank">Карта заработка на ИИ за почту</a>
+          <a href="https://t.me/mastodont_aibot" target="_blank">Бот с материалами</a>
         </div>
       </div>
     </div>
